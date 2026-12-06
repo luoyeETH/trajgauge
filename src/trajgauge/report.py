@@ -10,8 +10,19 @@ from typing import Any
 
 from trajgauge.assertions import CheckReport
 from trajgauge.diff import DiffReport
+from trajgauge.html_report import render_html_report
 from trajgauge.model import Step, StepKind, Trajectory
 from trajgauge.profiler import ProfileReport
+
+__all__ = [
+    "render_check_text",
+    "render_diff_text",
+    "render_html_report",
+    "render_inspect_text",
+    "render_json",
+    "render_junit_xml",
+    "render_profile_text",
+]
 
 
 class _Ansi:
