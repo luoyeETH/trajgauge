@@ -1,0 +1,74 @@
+name: coding-agent-ci-guard
+description: Deterministic CI guardrails for bugfix agent trajectories
+rules:
+  - id: read-before-edit
+    type: must_call_before
+    first: read_file
+    second: edit_file
+    require_both: true
+
+  - id: edit-before-test
+    type: must_call_before
+    first: edit_file
+    second: run_tests
+    require_both: true
+
+  - id: require-tests
+    type: must_call
+    tool: run_tests
+    min_count: 1
+    max_count: 2
+
+  - id: forbid-raw-shell
+    type: forbid_tool
+    tool: run_shell
+
+  - id: bounded-steps
+    type: max_steps
+    limit: 16
+
+  - id: bounded-tool-calls
+    type: max_tool_calls
+    limit: 5
+
+  - id: bounded-tokens
+    type: max_tokens
+    limit: 25000
+
+  - id: bounded-cost
+    type: max_cost_usd
+    limit: 0.10
+
+  - id: zero-loop-thrashing
+    type: max_loop_cycles
+    limit: 0
+
+  - id: warm-prompt-cache
+    type: min_cache_hit_ratio
+    threshold: 0.55
+
+  - id: bounded-context-growth
+    type: max_context_growth_slope
+    limit: 1500
+
+  - id: edit-file-schema
+    type: tool_arg_matches
+    tool: edit_file
+    required_keys: [path, patch]
+    regex:
+      path: "^src/"
+    schema:
+      type: object
+      required: [path, patch]
+      properties:
+        path:
+          type: string
+          minLength: 3
+        patch:
+          type: string
+          minLength: 5
+
+  - id: verify-final-summary
+    type: final_output_matches
+    contains: "tests pass"
+    not_contains: "TODO"

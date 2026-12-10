@@ -1,0 +1,129 @@
+{
+  "trace_id": "openai-triage-2026-04",
+  "agent_name": "incident-triage-bot",
+  "turns": [
+    {
+      "timestamp_ms": 1760100000000,
+      "duration_ms": 540,
+      "request": {
+        "model": "gpt-4.1",
+        "messages": [
+          {"role": "system", "content": "You triage production alerts using read-only observability tools."},
+          {"role": "user", "content": "Investigate p99 latency spike on checkout-api in us-east-1."}
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-9a1b2c3d",
+        "object": "chat.completion",
+        "model": "gpt-4.1-2025-04-14",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_oai_01",
+                  "type": "function",
+                  "function": {
+                    "name": "query_metrics",
+                    "arguments": "{\"service\": \"checkout-api\", \"region\": \"us-east-1\", \"window\": \"15m\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1800,
+          "completion_tokens": 64,
+          "total_tokens": 1864,
+          "prompt_tokens_details": {"cached_tokens": 0},
+          "completion_tokens_details": {"reasoning_tokens": 16}
+        }
+      },
+      "tool_results": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_oai_01",
+          "name": "query_metrics",
+          "duration_ms": 115,
+          "content": "{\"p99_ms\": 1840, \"db_pool_wait_ms\": 1610, \"error_rate\": 0.014}"
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1760100000720,
+      "duration_ms": 480,
+      "response": {
+        "id": "chatcmpl-9a1b2c3e",
+        "object": "chat.completion",
+        "model": "gpt-4.1-2025-04-14",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_oai_02",
+                  "type": "function",
+                  "function": {
+                    "name": "fetch_recent_deploys",
+                    "arguments": "{\"service\": \"checkout-api\", \"limit\": 3}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2350,
+          "completion_tokens": 58,
+          "total_tokens": 2408,
+          "prompt_tokens_details": {"cached_tokens": 1680},
+          "completion_tokens_details": {"reasoning_tokens": 12}
+        }
+      },
+      "tool_results": [
+        {
+          "role": "tool",
+          "tool_call_id": "call_oai_02",
+          "name": "fetch_recent_deploys",
+          "duration_ms": 88,
+          "content": "{\"deploys\": [{\"sha\": \"8f31d2c\", \"change\": \"Reduced DB connection pool max_size from 40 to 10\"}]}"
+        }
+      ]
+    },
+    {
+      "timestamp_ms": 1760100001340,
+      "duration_ms": 410,
+      "response": {
+        "id": "chatcmpl-9a1b2c3f",
+        "object": "chat.completion",
+        "model": "gpt-4.1-2025-04-14",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "Root cause identified: deploy 8f31d2c reduced checkout-api DB pool max_size from 40 to 10, driving 1,610ms pool wait time (p99=1,840ms). Recommend rolling back 8f31d2c."
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2740,
+          "completion_tokens": 92,
+          "total_tokens": 2832,
+          "prompt_tokens_details": {"cached_tokens": 2260},
+          "completion_tokens_details": {"reasoning_tokens": 20}
+        }
+      }
+    }
+  ]
+}

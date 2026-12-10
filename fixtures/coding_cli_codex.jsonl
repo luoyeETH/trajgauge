@@ -1,0 +1,8 @@
+{"timestamp": "2026-04-12T11:00:00.000Z", "type": "session_meta", "payload": {"id": "codex-sess-7741", "cwd": "/workspace/router", "model": "o4-mini"}}
+{"timestamp": "2026-04-12T11:00:00.050Z", "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Verify retry backoff tests and report status."}]}}
+{"timestamp": "2026-04-12T11:00:00.200Z", "type": "response_item", "payload": {"type": "reasoning", "summary": [{"type": "text", "text": "Run go test on backoff package first."}]}}
+{"timestamp": "2026-04-12T11:00:00.320Z", "type": "response_item", "payload": {"type": "function_call", "name": "shell_exec", "call_id": "call_cdx_1", "arguments": "{\"cmd\": \"pytest tests/test_backoff.py\"}"}}
+{"timestamp": "2026-04-12T11:00:00.890Z", "type": "response_item", "payload": {"type": "function_call_output", "call_id": "call_cdx_1", "output": "{\"exit_code\": 0, \"output\": \"14 passed in 0.41s\"}"}}
+{"timestamp": "2026-04-12T11:00:00.920Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"last_token_usage": {"input_tokens": 1650, "cached_input_tokens": 0, "output_tokens": 180, "reasoning_output_tokens": 90}}}}
+{"timestamp": "2026-04-12T11:00:01.340Z", "type": "response_item", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "All 14 backoff tests passed in 0.41s."}]}}
+{"timestamp": "2026-04-12T11:00:01.360Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"last_token_usage": {"input_tokens": 2100, "cached_input_tokens": 1520, "output_tokens": 85, "reasoning_output_tokens": 25}}}}

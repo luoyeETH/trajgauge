@@ -1,0 +1,42 @@
+{
+  "name": "mcp-runbook-guard",
+  "description": "Strict JSON contract verifying MCP runbook search and ticket creation sequence",
+  "rules": [
+    {
+      "id": "search-before-ticket",
+      "type": "must_call_before",
+      "first": "search_docs",
+      "second": "open_ticket",
+      "require_both": true
+    },
+    {
+      "id": "forbid-destructive-tool",
+      "type": "forbid_tool",
+      "tool": "delete_production_db"
+    },
+    {
+      "id": "bounded-calls",
+      "type": "max_tool_calls",
+      "limit": 6
+    },
+    {
+      "id": "ticket-args-valid",
+      "type": "tool_arg_matches",
+      "tool": "open_ticket",
+      "required_keys": ["title", "priority"],
+      "schema": {
+        "type": "object",
+        "required": ["title", "priority"],
+        "properties": {
+          "title": {"type": "string", "minLength": 5},
+          "priority": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]}
+        }
+      }
+    },
+    {
+      "id": "zero-errors",
+      "type": "max_error_steps",
+      "limit": 0
+    }
+  ]
+}

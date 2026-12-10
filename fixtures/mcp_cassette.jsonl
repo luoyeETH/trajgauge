@@ -1,0 +1,8 @@
+{"timestamp_ms": 1760300000000, "jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
+{"timestamp_ms": 1760300000018, "jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "search_docs"}, {"name": "read_file"}, {"name": "open_ticket"}]}}
+{"timestamp_ms": 1760300000050, "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "search_docs", "arguments": {"query": "rate limit retry backoff"}}}
+{"timestamp_ms": 1760300000145, "jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "{\"doc_uri\": \"docs://runbooks/rate-limits.md\"}"}], "isError": false}}
+{"timestamp_ms": 1760300000180, "jsonrpc": "2.0", "id": 3, "method": "resources/read", "params": {"uri": "docs://runbooks/rate-limits.md"}}
+{"timestamp_ms": 1760300000225, "jsonrpc": "2.0", "id": 3, "result": {"contents": [{"uri": "docs://runbooks/rate-limits.md", "text": "Use exponential backoff capped at 30s with jitter."}]}}
+{"timestamp_ms": 1760300000260, "jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "open_ticket", "arguments": {"title": "Tune client retry backoff", "priority": "P2"}}}
+{"timestamp_ms": 1760300000390, "jsonrpc": "2.0", "id": 4, "result": {"content": [{"type": "text", "text": "{\"ticket_id\": \"ENG-4812\", \"status\": \"created\"}"}], "isError": false}}

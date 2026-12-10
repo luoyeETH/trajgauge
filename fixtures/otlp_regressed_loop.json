@@ -1,0 +1,235 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "repo-bugfix-agent"}},
+          {"key": "deployment.environment", "value": {"stringValue": "ci-pr-412"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "opentelemetry.instrumentation.genai", "version": "0.4.0"},
+          "spans": [
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000001",
+              "name": "invoke_agent bugfix",
+              "startTimeUnixNano": "1760009000000000000",
+              "endTimeUnixNano": "1760009008900000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "invoke_agent"}},
+                {"key": "gen_ai.agent.name", "value": {"stringValue": "repo-bugfix-agent"}},
+                {"key": "gen_ai.user.prompt", "value": {"stringValue": "Fix JWT clock-skew validation in src/auth/jwt.py and run unit tests."}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000002",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009000060000000",
+              "endTimeUnixNano": "1760009000690000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "2450"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "190"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "0"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000003",
+              "parentSpanId": "2000000000000002",
+              "name": "execute_tool read_file",
+              "startTimeUnixNano": "1760009000700000000",
+              "endTimeUnixNano": "1760009000755000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "read_file"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_881"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"path\": \"src/auth/jwt.py\", \"request_id\": \"req_cand_9988\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"lines\": 68, \"snippet\": \"if now > exp: raise TokenExpired()\"}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000004",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009000790000000",
+              "endTimeUnixNano": "1760009001640000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "5400"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "230"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "400"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000005",
+              "parentSpanId": "2000000000000004",
+              "name": "execute_tool grep_search",
+              "startTimeUnixNano": "1760009001660000000",
+              "endTimeUnixNano": "1760009001740000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "grep_search"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_882"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"query\": \"TokenExpired\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"matches\": [\"src/auth/jwt.py:42\"]}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000006",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009001780000000",
+              "endTimeUnixNano": "1760009002690000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "8900"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "240"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "450"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000007",
+              "parentSpanId": "2000000000000006",
+              "name": "execute_tool grep_search",
+              "startTimeUnixNano": "1760009002710000000",
+              "endTimeUnixNano": "1760009002800000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "grep_search"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_883"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"query\": \"TokenExpired\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"matches\": [\"src/auth/jwt.py:42\"]}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000008",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009002840000000",
+              "endTimeUnixNano": "1760009003760000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "12400"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "220"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "500"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000009",
+              "parentSpanId": "2000000000000008",
+              "name": "execute_tool edit_file",
+              "startTimeUnixNano": "1760009003780000000",
+              "endTimeUnixNano": "1760009003835000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "edit_file"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_884"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"path\": \"src/auth/jwt.py\", \"patch\": \"if now > exp + leeway_sec: raise TokenExpired()\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"applied\": true, \"hunks\": 1}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000010",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009003870000000",
+              "endTimeUnixNano": "1760009004900000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "15900"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "180"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "700"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000011",
+              "parentSpanId": "2000000000000010",
+              "name": "execute_tool run_shell",
+              "startTimeUnixNano": "1760009004920000000",
+              "endTimeUnixNano": "1760009005110000000",
+              "status": {"code": 2, "message": "Permission denied by sandbox policy"},
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "run_shell"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_885"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"command\": \"pytest -q\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"error\": \"Permission denied by sandbox policy\"}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000012",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009005160000000",
+              "endTimeUnixNano": "1760009006300000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "19500"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "160"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "900"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000013",
+              "parentSpanId": "2000000000000012",
+              "name": "execute_tool run_tests",
+              "startTimeUnixNano": "1760009006320000000",
+              "endTimeUnixNano": "1760009007120000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "run_tests"}},
+                {"key": "gen_ai.tool.call.id", "value": {"stringValue": "toolu_cand_886"}},
+                {"key": "gen_ai.tool.call.arguments", "value": {"stringValue": "{\"target\": \"tests/test_jwt.py\"}"}},
+                {"key": "gen_ai.tool.call.result", "value": {"stringValue": "{\"passed\": 28, \"failed\": 0}"}}
+              ]
+            },
+            {
+              "traceId": "9df10a7712b34da6a3ce929d0e0e9911",
+              "spanId": "2000000000000014",
+              "parentSpanId": "2000000000000001",
+              "name": "chat claude-sonnet-4",
+              "startTimeUnixNano": "1760009007160000000",
+              "endTimeUnixNano": "1760009008700000000",
+              "attributes": [
+                {"key": "gen_ai.operation.name", "value": {"stringValue": "chat"}},
+                {"key": "gen_ai.system", "value": {"stringValue": "anthropic"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "claude-sonnet-4-20250514"}},
+                {"key": "gen_ai.usage.input_tokens", "value": {"intValue": "22400"}},
+                {"key": "gen_ai.usage.output_tokens", "value": {"intValue": "175"}},
+                {"key": "gen_ai.usage.cached_input_tokens", "value": {"intValue": "1100"}},
+                {"key": "gen_ai.completion", "value": {"stringValue": "Updated src/auth/jwt.py to handle clock-skew leeway. All 28 unit tests pass."}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
