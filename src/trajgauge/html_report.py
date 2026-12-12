@@ -18,6 +18,11 @@ def _safe_json_for_script(obj: Any) -> str:
     return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
+def _fmt_usd_delta(amount: float) -> str:
+    sign = "+" if amount >= 0 else "-"
+    return f"{sign}${abs(amount):.4f}"
+
+
 def _compute_causal_depths(trajectory: Trajectory) -> dict[str, int]:
     """Assign flamegraph depth (row) to each step based on causal parent links."""
     id_to_step = {s.step_id: s for s in trajectory.steps}
@@ -424,7 +429,7 @@ def render_html_report(
             f"<td>{a.baseline_calls} → {a.candidate_calls}</td>"
             f"<td>{a.baseline_tokens:,} → {a.candidate_tokens:,}</td>"
             f'<td class="{"delta-pos" if a.token_delta > 0 else ("delta-neg" if a.token_delta < 0 else "muted")}">{a.token_delta:+,}</td>'
-            f"<td>${a.cost_delta_usd:+.4f}</td>"
+            f"<td>{_fmt_usd_delta(a.cost_delta_usd)}</td>"
             "</tr>"
             for a in diff.tool_attribution
         )
@@ -433,7 +438,7 @@ def render_html_report(
         <section class="card">
           <div class="card-head">
             <h2>Structural Trajectory Diff — {html.escape(diff.baseline_trace_id)} → {html.escape(diff.candidate_trace_id)}</h2>
-            <span class="muted">Similarity: <strong>{diff.similarity_score:.1%}</strong> · Token Δ: <strong>{diff.token_delta:+,} ({diff.token_delta_pct:+.1%})</strong> · Cost Δ: <strong>${diff.cost_delta_usd:+.4f}</strong></span>
+            <span class="muted">Similarity: <strong>{diff.similarity_score:.1%}</strong> · Token Δ: <strong>{diff.token_delta:+,} ({diff.token_delta_pct:+.1%})</strong> · Cost Δ: <strong>{_fmt_usd_delta(diff.cost_delta_usd)}</strong></span>
           </div>
           {div_banner}
           {reg_html}

@@ -69,6 +69,11 @@ def _trunc(text: str, width: int) -> str:
     return clean[: max(width - 3, 1)] + "..."
 
 
+def _fmt_usd_delta(amount: float) -> str:
+    sign = "+" if amount >= 0 else "-"
+    return f"{sign}${abs(amount):.4f}"
+
+
 def _format_table(headers: list[str], rows: list[list[str]], *, max_widths: list[int] | None = None) -> str:
     if not rows:
         return "  (none)"
@@ -204,7 +209,7 @@ def render_diff_text(report: DiffReport, *, color: bool | None = None) -> str:
         (
             f"  Est. Cost: ${report.baseline_usage.estimated_usd:.4f} -> "
             f"${report.candidate_usage.estimated_usd:.4f} "
-            f"({report.cost_delta_usd:+.4f}, {report.cost_delta_pct:+.1%}) | "
+            f"({_fmt_usd_delta(report.cost_delta_usd)}, {report.cost_delta_pct:+.1%}) | "
             f"Cache Delta: {report.cache_ratio_delta:+.1%} | "
             f"Duration Delta: {report.duration_delta_ms:+,.1f} ms"
         ),
@@ -264,7 +269,7 @@ def render_diff_text(report: DiffReport, *, color: bool | None = None) -> str:
                 f"{a.baseline_calls}->{a.candidate_calls}",
                 f"{a.baseline_tokens:,}->{a.candidate_tokens:,}",
                 f"{a.token_delta:+,}",
-                f"${a.cost_delta_usd:+.4f}",
+                _fmt_usd_delta(a.cost_delta_usd),
             ]
             for a in report.tool_attribution
         ]
@@ -464,7 +469,7 @@ def render_junit_xml(
             fail.text = (
                 f"Similarity: {diff.similarity_score:.1%}\n"
                 f"Token Delta: {diff.token_delta:+,} ({diff.token_delta_pct:+.1%})\n"
-                f"Cost Delta: ${diff.cost_delta_usd:+.4f}\n"
+                f"Cost Delta: {_fmt_usd_delta(diff.cost_delta_usd)}\n"
                 f"First Divergence: {d.kind} ({d.reason})"
             )
 
