@@ -222,9 +222,10 @@ def parse_yaml_lite(text: str) -> Any:
         cleaned = _strip_comment(raw)
         if not cleaned.strip():
             continue
-        indent = len(cleaned) - len(cleaned.lstrip(" "))
-        if "\t" in cleaned[:indent]:
+        leading_ws = len(cleaned) - len(cleaned.lstrip(" \t"))
+        if "\t" in cleaned[:leading_ws]:
             raise YamlParseError(f"Line {line_no}: tabs are not allowed for indentation")
+        indent = leading_ws
         tokens.append((line_no, indent, cleaned[indent:], raw))
 
     if not tokens:
