@@ -622,12 +622,13 @@ class Contract:
                     if running > limit:
                         offending.append(s.index)
             ok = running <= limit
+            label = "Total" if kind == "total" else f"Total {kind}"
             return RuleVerdict(
                 rule_id=rule_id,
                 rule_type=rtype,
                 passed=ok,
                 severity=sev,
-                message=f"Total {kind} tokens = {running:,} (limit {limit:,}).",
+                message=f"{label} tokens = {running:,} (limit {limit:,}).",
                 offending_steps=offending,
                 expected=f"<={limit}",
                 actual=running,
