@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trajgauge"
-version = "0.1.0"
+version = "0.2.1"
 description = "Deterministic agent trajectory evaluator, structural divergence differ, and CI profiler."
 readme = "README.md"
 license = {text = "MIT"}

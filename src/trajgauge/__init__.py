@@ -51,7 +51,7 @@ from trajgauge.simulator import (
     run_scripted_simulation,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "AlignedStep",
